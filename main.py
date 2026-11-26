@@ -26,14 +26,19 @@ ENTRY = (
 MAX_CHARS = 140
 
 
-def main() -> None:
-    text = ENTRY
+def check_gate(text: str) -> None:
+    """Enforce the competition gate: 1 to MAX_CHARS chars, not only whitespace."""
     if not (1 <= len(text) <= MAX_CHARS):
         raise SystemExit(
             f"entry is {len(text)} chars, gate needs 1-{MAX_CHARS}"
         )
     if not text.strip():
         raise SystemExit("entry is only whitespace")
+
+
+def main() -> None:
+    text = ENTRY
+    check_gate(text)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(text)
